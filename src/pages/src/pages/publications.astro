@@ -1,0 +1,425 @@
+
+---
+const publications = [
+  {
+    reference: "GR-P001",
+    category: "LONG READ",
+    title: "The Stories Left Behind",
+    description:
+      "An editorial investigation exploring forgotten accounts, overlooked evidence and the stories that history leaves unresolved.",
+    status: "IN DEVELOPMENT",
+    date: "PUBLICATION PENDING",
+  },
+  {
+    reference: "GR-P002",
+    category: "FIELD NOTES",
+    title: "Fragments of the Unknown",
+    description:
+      "A collection of research notes, unusual discoveries and details that may lead to something greater.",
+    status: "RESEARCH PENDING",
+    date: "PUBLICATION PENDING",
+  },
+  {
+    reference: "GR-P003",
+    category: "RESEARCH FILE",
+    title: "Beyond the Official Record",
+    description:
+      "Examining the gaps between documented history, surviving evidence and the questions that remain.",
+    status: "RESEARCH PENDING",
+    date: "PUBLICATION PENDING",
+  },
+];
+---
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="GRAVE RELAY Publications — written investigations, research files, field notes and stories that refuse to stay buried." />
+  <title>Publications | GRAVE RELAY</title>
+  <style>
+    :root {
+      --black: #101113;
+      --panel: #17191b;
+      --panel-light: #202326;
+      --red: #852d32;
+      --white: #d2cec3;
+      --muted: #85827b;
+      --line: rgba(210, 206, 195, 0.13);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--black);
+      color: var(--white);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .topline {
+      height: 3px;
+      background: var(--red);
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 7%;
+      border-bottom: 1px solid var(--line);
+      background: rgba(16,17,19,0.96);
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 4px;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      color: var(--red);
+    }
+
+    nav {
+      display: flex;
+      gap: 27px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    nav a {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: var(--muted);
+      transition: color .2s;
+    }
+
+    nav a:hover, nav a.active { color: var(--white); }
+
+    .intro {
+      padding: 95px 7% 80px;
+      background:
+        linear-gradient(90deg, rgba(16,17,19,.98), rgba(16,17,19,.78)),
+        repeating-linear-gradient(0deg, transparent 0 3px, rgba(255,255,255,.018) 4px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      color: #b45a5e;
+      font-size: 10px;
+      letter-spacing: 4px;
+      font-weight: bold;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-size: clamp(43px, 7vw, 82px);
+      line-height: .95;
+      letter-spacing: -3px;
+      margin: 0;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .intro-copy {
+      max-width: 650px;
+      color: #aaa69d;
+      font-size: 16px;
+      line-height: 1.8;
+      margin-top: 27px;
+    }
+
+    .intro-meta {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+      margin-top: 35px;
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: 2px;
+    }
+
+    .intro-meta span::before {
+      content: "■";
+      color: var(--red);
+      margin-right: 9px;
+      font-size: 7px;
+    }
+
+    main {
+      max-width: 1440px;
+      margin: auto;
+      padding: 75px 7%;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 18px;
+      margin-bottom: 30px;
+    }
+
+    .section-heading h2 {
+      font-size: 22px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 2px;
+      margin: 0;
+    }
+
+    .publication-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .publication {
+      min-height: 330px;
+      padding: 27px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      transition: border-color .25s, transform .25s;
+    }
+
+    .publication:hover {
+      border-color: rgba(133,45,50,.8);
+      transform: translateY(-3px);
+    }
+
+    .pub-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 9px;
+      letter-spacing: 2px;
+      color: var(--muted);
+    }
+
+    .pub-category { color: #b45a5e; }
+
+    .pub-symbol {
+      margin: 32px 0 20px;
+      color: #514b47;
+      font-size: 31px;
+      font-weight: 300;
+    }
+
+    .publication h3 {
+      font-size: 21px;
+      line-height: 1.2;
+      margin: 0 0 14px;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+
+    .publication .description {
+      color: #99958d;
+      font-size: 13px;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .pub-bottom {
+      margin-top: auto;
+      padding-top: 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-top: 1px solid var(--line);
+    }
+
+    .status {
+      color: #b45a5e;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+    }
+
+    .reference {
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: 1px;
+    }
+
+    .editorial-note {
+      margin-top: 75px;
+      padding: 45px;
+      background: var(--panel-light);
+      border-left: 3px solid var(--red);
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 35px;
+    }
+
+    .editorial-note h2 {
+      font-size: 22px;
+      line-height: 1.2;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .editorial-note p {
+      color: #aaa69d;
+      font-size: 14px;
+      line-height: 1.9;
+      margin: 0;
+    }
+
+    .back-links {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-top: 55px;
+    }
+
+    .back-links a {
+      border: 1px solid var(--line);
+      padding: 15px 20px;
+      font-size: 10px;
+      letter-spacing: 2px;
+      transition: background .2s;
+    }
+
+    .back-links a:hover {
+      background: var(--red);
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 30px 7%;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: 2px;
+    }
+
+    @media (max-width: 850px) {
+      header { align-items: flex-start; flex-direction: column; gap: 22px; }
+      nav { justify-content: flex-start; gap: 17px; }
+      .publication-grid { grid-template-columns: 1fr 1fr; }
+      .editorial-note { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .intro { padding-top: 70px; }
+      .publication-grid { grid-template-columns: 1fr; }
+      .section-heading { align-items: flex-start; flex-direction: column; }
+      .editorial-note { padding: 28px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topline"></div>
+
+  <header>
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 3V37M12 37H28M15 12H25M17 20H23M8 10L32 30M32 10L8 30" stroke="currentColor" stroke-width="2"/>
+        <circle cx="20" cy="20" r="4" stroke="currentColor" stroke-width="2"/>
+      </svg>
+      GRAVE RELAY
+    </a>
+
+    <nav>
+      <a href="/">HOME</a>
+      <a href="/broadcast">BROADCAST</a>
+      <a href="/archive">CASE FILES</a>
+      <a href="/archive">THE ARCHIVE</a>
+      <a href="/publications" class="active">PUBLICATIONS</a>
+      <a href="/#network">THE NETWORK</a>
+    </nav>
+  </header>
+
+  <section class="intro">
+    <div class="eyebrow">GRAVE RELAY // EDITORIAL DIVISION</div>
+    <h1>PUBLICATIONS</h1>
+    <p class="intro-copy">
+      Not every investigation belongs on screen. Some stories demand
+      a closer examination. The written record brings together long-form
+      investigations, research, field notes and the details that deserve
+      a second look.
+    </p>
+    <div class="intro-meta">
+      <span>WRITTEN RECORDS</span>
+      <span>INDEPENDENT RESEARCH</span>
+      <span>EDITORIAL ARCHIVE</span>
+    </div>
+  </section>
+
+  <main>
+    <div class="section-heading">
+      <h2>The Editorial Desk</h2>
+      <p>PUBLICATION REGISTER // 001–003</p>
+    </div>
+
+    <div class="publication-grid">
+      {publications.map((item) => (
+        <article class="publication">
+          <div class="pub-top">
+            <span class="pub-category">{item.category}</span>
+            <span>{item.date}</span>
+          </div>
+
+          <div class="pub-symbol">///</div>
+
+          <h3>{item.title}</h3>
+          <p class="description">{item.description}</p>
+
+          <div class="pub-bottom">
+            <span class="status">{item.status}</span>
+            <span class="reference">{item.reference}</span>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <section class="editorial-note">
+      <h2>The Record Matters.</h2>
+      <p>
+        GRAVE RELAY publications will be built around original research,
+        credible sources and careful examination of the available evidence.
+        We distinguish documented fact from interpretation, identify
+        uncertainty where it exists, and avoid presenting speculation as
+        established truth. The objective is not simply to tell a story.
+        It is to examine it.
+      </p>
+    </section>
+
+    <div class="back-links">
+      <a href="/archive">EXPLORE THE CASE FILES →</a>
+      <a href="/broadcast">VISIT THE BROADCAST →</a>
+    </div>
+  </main>
+
+  <footer>
+    <span>GRAVE RELAY © 2026</span>
+    <span>INDEPENDENTLY INVESTIGATED. INDEPENDENTLY REPORTED.</span>
+    <span>THE SIGNAL CONTINUES.</span>
+  </footer>
+</body>
+</html>
