@@ -1,9 +1,5 @@
+
 ---
-const cases = [
-  { id: 'CASE 001', type: 'THE UNKNOWN', title: 'The signal that should not exist', desc: 'An unexplained transmission. A fragmented record. A trail that refuses to go cold.', status: 'IN DEVELOPMENT', image: 'https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85' },
-  { id: 'CASE 002', type: 'THE FORGOTTEN', title: 'History leaves things behind', desc: 'Lost accounts, buried events and the details that never made the official story.', status: 'ARCHIVE FILE', image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=85' },
-  { id: 'CASE 003', type: 'THE INVESTIGATION', title: 'Follow the evidence', desc: 'Documents, timelines and source material examined without easy answers.', status: 'RESEARCH DESK', image: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85' }
-];
 ---
 <!doctype html>
 <html lang="en">
@@ -17,7 +13,7 @@ const cases = [
     @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
     :root{--bg:#090a0b;--surface:#111315;--surface2:#171a1c;--line:#292d30;--red:#9d3037;--red2:#c04a50;--paper:#e1ded5;--muted:#92918b;--mono:'DM Mono',monospace;--display:'Barlow Condensed',Impact,sans-serif;--body:'Manrope',Arial,sans-serif}
     *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--paper);font-family:var(--body);overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit}.noise{position:fixed;inset:0;pointer-events:none;z-index:10;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E")}.topline{height:3px;background:linear-gradient(90deg,var(--red),#351316 55%,transparent)}
-    header{height:82px;display:flex;align-items:center;justify-content:space-between;padding:0 6vw;border-bottom:1px solid var(--line);background:rgba(9,10,11,.94);position:sticky;top:0;z-index:20;backdrop-filter:blur(14px)}.brand{display:flex;align-items:center;gap:13px}.mast{width:34px;height:43px;color:var(--red2)}.brand strong{font:800 25px/.9 var(--display);letter-spacing:2.5px}.brand small{display:block;font:9px var(--mono);letter-spacing:2.2px;color:var(--muted);margin-top:7px}.nav{display:flex;align-items:center;gap:30px}.nav a{font:10px var(--mono);letter-spacing:1.5px;color:#b5b2aa;transition:.2s}.nav a:hover{color:#fff}.nav .nav-live{color:var(--red2)}.menu{display:none;background:none;border:1px solid var(--line);color:var(--paper);padding:9px 12px;font:10px var(--mono);letter-spacing:1px}
+    header{height:82px;display:flex;align-items:center;justify-content:space-between;padding:0 6vw;border-bottom:1px solid var(--line);background:rgba(9,10,11,.94);position:sticky;top:0;z-index:20;backdrop-filter:blur(14px)}.brand{display:flex;align-items:center;gap:13px}.mast{width:34px;height:43px;color:var(--red2)}.brand strong{font:800 25px/.9 var(--display);letter-spacing:2.5px}.brand small{display:block;font:9px var(--mono);letter-spacing:2.2px;color:var(--muted);margin-top:7px}.nav{display:flex;align-items:center;gap:30px}.nav a{font:10px var(--mono);letter-spacing:1.5px;color:#b5b2aa;transition:.2s}.nav a:hover,.nav a.active{color:#fff}.nav .nav-live{color:var(--red2)}.menu{display:none;background:none;border:1px solid var(--line);color:var(--paper);padding:9px 12px;font:10px var(--mono);letter-spacing:1px}
     .hero{min-height:690px;position:relative;display:flex;align-items:center;padding:100px 10vw 105px;overflow:hidden;background:linear-gradient(90deg,rgba(7,8,9,.98) 0%,rgba(7,8,9,.88) 42%,rgba(7,8,9,.28) 100%),linear-gradient(0deg,#090a0b 0%,transparent 25%),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2200&q=90') center 43%/cover}.hero:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.018) 4px);pointer-events:none}.hero-content{position:relative;z-index:1;max-width:850px}.eyebrow,.label{font:11px var(--mono);letter-spacing:3px;color:var(--red2);text-transform:uppercase}.eyebrow:before{content:' ';display:inline-block;width:26px;height:1px;background:var(--red2);vertical-align:middle;margin-right:12px}.hero h1{font:900 clamp(72px,11vw,148px)/.78 var(--display);letter-spacing:-2px;margin:32px 0 28px;text-transform:uppercase}.hero h1 span{color:var(--red2);display:block}.hero-copy{max-width:510px;color:#b4b1a9;font-size:15px;line-height:1.9}.hero-actions{display:flex;align-items:center;gap:24px;margin-top:38px}.primary{display:inline-flex;align-items:center;gap:16px;background:var(--red);padding:16px 22px;font:11px var(--mono);letter-spacing:1.5px;transition:.2s}.primary:hover{background:#bd4249;transform:translateY(-2px)}.secondary{font:10px var(--mono);letter-spacing:1.5px;color:#c1beb6;border-bottom:1px solid #666;padding:8px 0}.hero-meta{position:absolute;right:6vw;bottom:54px;z-index:2;text-align:right;font:10px/2 var(--mono);letter-spacing:1.5px;color:#aaa69e}.hero-meta b{color:var(--red2);font-weight:400}.vertical{position:absolute;right:5.5vw;top:50%;writing-mode:vertical-rl;transform:translateY(-50%);font:9px var(--mono);letter-spacing:4px;color:#8b8982;z-index:2}
     .ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0d0f10;display:flex;align-items:center;gap:30px;padding:15px 6vw;overflow:hidden;white-space:nowrap}.ticker strong{font:11px var(--mono);letter-spacing:2px;color:var(--red2)}.ticker span{font:10px var(--mono);letter-spacing:1.5px;color:#88867f}.dot{width:5px;height:5px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red)}
     section{padding:105px 9vw}.section-head{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:42px}.section-head h2{font:800 clamp(42px,6vw,72px)/.9 var(--display);text-transform:uppercase;letter-spacing:.5px;margin:14px 0 0}.section-head p{max-width:330px;color:var(--muted);font-size:12px;line-height:1.8;margin:0}.featured{display:grid;grid-template-columns:1.4fr .8fr;min-height:420px;border:1px solid var(--line);background:var(--surface)}.feature-image{position:relative;min-height:380px;background:linear-gradient(0deg,rgba(0,0,0,.55),transparent 60%),url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1500&q=85') center/cover}.image-tag{position:absolute;left:22px;top:22px;background:rgba(8,9,10,.8);border:1px solid #56504d;padding:9px 12px;font:9px var(--mono);letter-spacing:1.5px;color:#e3ded4}.feature-info{padding:48px 42px;display:flex;flex-direction:column;justify-content:center}.feature-info h3{font:700 43px/.95 var(--display);text-transform:uppercase;margin:18px 0}.feature-info p{font-size:13px;line-height:1.9;color:var(--muted)}.read{margin-top:25px;font:10px var(--mono);letter-spacing:1.5px;color:var(--red2)}
@@ -29,40 +25,204 @@ const cases = [
   </style>
 </head>
 <body>
-  <div class="noise"></div><div class="topline"></div>
+  <div class="noise"></div>
+  <div class="topline"></div>
+
   <header>
-    <a class="brand" href="#top" aria-label="GRAVE RELAY home">
-      <svg class="mast" viewBox="0 0 42 52" fill="none" aria-hidden="true"><path d="M21 3V48M9 48H33M14 36H28M17 25H25M5 16L21 3L37 16M2 22C8 15 14 15 21 22C28 29 34 29 40 22" stroke="currentColor" stroke-width="1.7"/><circle cx="21" cy="3" r="2" fill="currentColor"/></svg>
-      <span><strong>GRAVE RELAY</strong><small>INDEPENDENT BROADCAST NETWORK</small></span>
+    <a class="brand" href="/" aria-label="GRAVE RELAY home">
+      <svg class="mast" viewBox="0 0 42 52" fill="none" aria-hidden="true">
+        <path d="M21 3V48M9 48H33M14 36H28M17 25H25M5 16L21 3L37 16M2 22C8 15 14 15 21 22C28 29 34 29 40 22" stroke="currentColor" stroke-width="1.7"/>
+        <circle cx="21" cy="3" r="2" fill="currentColor"/>
+      </svg>
+      <span>
+        <strong>GRAVE RELAY</strong>
+        <small>INDEPENDENT BROADCAST NETWORK</small>
+      </span>
     </a>
-    <nav class="nav" id="nav"><a href="#broadcast">BROADCAST</a><a href="#cases">CASE FILES</a><a href="#archive">THE ARCHIVE</a><a href="#network">THE NETWORK</a><a class="nav-live" href="#connect">● STAY CONNECTED</a></nav>
+
+    <nav class="nav" id="nav">
+      <a class="active" href="/">HOME</a>
+      <a href="/broadcast">BROADCAST</a>
+      <a href="/archive">CASE FILES</a>
+      <a href="/archive">THE ARCHIVE</a>
+      <a href="/#network">THE NETWORK</a>
+      <a class="nav-live" href="/#connect">● STAY CONNECTED</a>
+    </nav>
+
     <button class="menu" id="menu" aria-label="Toggle navigation">MENU +</button>
   </header>
+
   <main id="top">
     <section class="hero">
-      <div class="hero-content"><div class="eyebrow">FREQUENCY 001 / NETWORK ESTABLISHED</div><h1>THE SIGNAL<br/>GOES <span>DEEPER.</span></h1><p class="hero-copy">Some stories are buried. Some truths are obscured. We follow the signal through forgotten histories, unexplained events and investigations that demand a closer look.</p><div class="hero-actions"><a class="primary" href="#broadcast">ENTER THE NETWORK <span>↗</span></a><a class="secondary" href="#cases">EXPLORE OPEN FILES</a></div></div>
-      <div class="vertical">INDEPENDENT / INQUISITIVE / UNFILTERED</div><div class="hero-meta"><b>● SIGNAL ACTIVE</b><br/>GR / TRANSMISSION 001<br/>ORIGIN: UNDISCLOSED</div>
+      <div class="hero-content">
+        <div class="eyebrow">FREQUENCY 001 / NETWORK ESTABLISHED</div>
+        <h1>THE SIGNAL<br/>GOES <span>DEEPER.</span></h1>
+        <p class="hero-copy">Some stories are buried. Some truths are obscured. We follow the signal through forgotten histories, unexplained events and investigations that demand a closer look.</p>
+        <div class="hero-actions">
+          <a class="primary" href="/broadcast">ENTER THE NETWORK <span>↗</span></a>
+          <a class="secondary" href="/archive">EXPLORE CASE FILES</a>
+        </div>
+      </div>
+      <div class="vertical">INDEPENDENT / INQUISITIVE / UNFILTERED</div>
+      <div class="hero-meta"><b>● SIGNAL ACTIVE</b><br/>GR / TRANSMISSION 001<br/>ORIGIN: UNDISCLOSED</div>
     </section>
-    <div class="ticker"><strong>● TRANSMISSION ACTIVE</strong><span>INDEPENDENT INVESTIGATION</span><i class="dot"></i><span>DOCUMENTARY / ARCHIVE / EVIDENCE</span><i class="dot"></i><span>FOLLOW THE SIGNAL</span></div>
+
+    <div class="ticker">
+      <strong>● TRANSMISSION ACTIVE</strong>
+      <span>INDEPENDENT INVESTIGATION</span>
+      <i class="dot"></i>
+      <span>DOCUMENTARY / ARCHIVE / EVIDENCE</span>
+      <i class="dot"></i>
+      <span>FOLLOW THE SIGNAL</span>
+    </div>
+
     <section id="broadcast">
-      <div class="section-head"><div><div class="label">01 / THE BROADCAST</div><h2>Transmission<br/>in focus.</h2></div><p>Original documentaries and reported stories. Every transmission begins with a question worth pursuing.</p></div>
-      <div class="featured"><div class="feature-image"><span class="image-tag">GR / FEATURED TRANSMISSION — 001</span></div><div class="feature-info"><div class="label">FIRST TRANSMISSION / COMING SOON</div><h3>Every mystery leaves a trace.</h3><p>Our first documentary investigations are in development. Until then, the signal remains open. The stories are out there — we're following them.</p><a class="read" href="#cases">VIEW THE INVESTIGATION DESK →</a></div></div>
-    </section>
-    <section class="cases" id="cases"><div class="section-head"><div><div class="label">02 / OPEN FILES</div><h2>Nothing is<br/>closed.</h2></div><p>Unexplained events, forgotten histories and questions that deserve more than a passing glance.</p></div>
-      <div class="case-grid">
-        <article class="case"><div class="case-img" style="background-image:url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1000&q=80')"><span class="case-number">FILE / 001</span></div><div class="case-body"><div class="label">THE UNKNOWN</div><h3>The signal that should not exist</h3><p>An unexplained transmission. A fragmented record. A trail that refuses to go cold.</p><div class="case-status">STATUS: RESEARCH IN DEVELOPMENT</div></div></article>
-        <article class="case"><div class="case-img" style="background-image:url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=80')"><span class="case-number">FILE / 002</span></div><div class="case-body"><div class="label">THE FORGOTTEN</div><h3>History leaves things behind</h3><p>Lost accounts, buried events and details that never made the official story.</p><div class="case-status">STATUS: ARCHIVE FILE</div></div></article>
-        <article class="case"><div class="case-img" style="background-image:url('https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1000&q=80')"><span class="case-number">FILE / 003</span></div><div class="case-body"><div class="label">THE INVESTIGATION</div><h3>Follow the evidence</h3><p>Documents, timelines and source material examined without easy answers.</p><div class="case-status">STATUS: RESEARCH DESK</div></div></article>
+      <div class="section-head">
+        <div>
+          <div class="label">01 / THE BROADCAST</div>
+          <h2>Transmission<br/>in focus.</h2>
+        </div>
+        <p>Original documentaries and reported stories. Every transmission begins with a question worth pursuing.</p>
+      </div>
+
+      <div class="featured">
+        <div class="feature-image">
+          <span class="image-tag">GR / FEATURED TRANSMISSION — 001</span>
+        </div>
+        <div class="feature-info">
+          <div class="label">FIRST TRANSMISSION / COMING SOON</div>
+          <h3>Every mystery leaves a trace.</h3>
+          <p>Our first documentary investigations are in development. Until then, the signal remains open. The stories are out there — we're following them.</p>
+          <a class="read" href="/broadcast">ENTER THE BROADCAST →</a>
+        </div>
       </div>
     </section>
-    <section id="network"><div class="section-head"><div><div class="label">03 / NETWORK DIRECTORY</div><h2>Four channels.<br/>One signal.</h2></div><p>Different routes into the story. One independent network committed to looking closer.</p></div>
-      <div class="network"><a class="channel" href="#cases"><span class="num">CHANNEL / 01</span><h3>THE UNKNOWN</h3><p>Unexplained events, mysteries and unanswered questions.</p></a><a class="channel" href="#cases"><span class="num">CHANNEL / 02</span><h3>THE FORGOTTEN</h3><p>Lost histories and stories pushed beyond the margins.</p></a><a class="channel" href="#cases"><span class="num">CHANNEL / 03</span><h3>THE INVESTIGATION</h3><p>Evidence-led reporting, records and deeper examination.</p></a><a class="channel" href="#cases"><span class="num">CHANNEL / 04</span><h3>THE DISTORTION</h3><p>Conflicting accounts, misinformation and the search for clarity.</p></a></div>
+
+    <section class="cases" id="cases">
+      <div class="section-head">
+        <div>
+          <div class="label">02 / OPEN FILES</div>
+          <h2>Nothing is<br/>closed.</h2>
+        </div>
+        <p>Unexplained events, forgotten histories and questions that deserve more than a passing glance.</p>
+      </div>
+
+      <div class="case-grid">
+        <article class="case">
+          <div class="case-img" style="background-image:url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1000&q=80')">
+            <span class="case-number">FILE / 001</span>
+          </div>
+          <div class="case-body">
+            <div class="label">THE UNKNOWN</div>
+            <h3>The signal that should not exist</h3>
+            <p>An unexplained transmission. A fragmented record. A trail that refuses to go cold.</p>
+            <div class="case-status">STATUS: RESEARCH IN DEVELOPMENT</div>
+          </div>
+        </article>
+
+        <article class="case">
+          <div class="case-img" style="background-image:url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=80')">
+            <span class="case-number">FILE / 002</span>
+          </div>
+          <div class="case-body">
+            <div class="label">THE FORGOTTEN</div>
+            <h3>History leaves things behind</h3>
+            <p>Lost accounts, buried events and details that never made the official story.</p>
+            <div class="case-status">STATUS: ARCHIVE FILE</div>
+          </div>
+        </article>
+
+        <article class="case">
+          <div class="case-img" style="background-image:url('https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1000&q=80')">
+            <span class="case-number">FILE / 003</span>
+          </div>
+          <div class="case-body">
+            <div class="label">THE INVESTIGATION</div>
+            <h3>Follow the evidence</h3>
+            <p>Documents, timelines and source material examined without easy answers.</p>
+            <div class="case-status">STATUS: RESEARCH DESK</div>
+          </div>
+        </article>
+      </div>
+
+      <div style="margin-top:30px">
+        <a class="secondary" href="/archive">VIEW ALL CASE FILES →</a>
+      </div>
     </section>
-    <div class="archive-band" id="archive"><div class="archive-panel"><div><div class="label">04 / THE ARCHIVE</div><h2>Keep digging.</h2><p>Behind every broadcast is a deeper record. Research notes, timelines, source material and the details that don't fit into a single transmission.</p><a class="primary" href="#connect">ACCESS THE ARCHIVE <span>↗</span></a></div></div></div>
-    <section class="footer-cta" id="connect"><div class="label">05 / MAINTAIN THE CONNECTION</div><h2>Stay on<br/>the frequency.</h2><p>New investigations. New transmissions. Stories worth following. GRAVE RELAY is building its independent archive — the next signal is coming.</p><a class="primary" href="mailto:contact@graverelay.com?subject=Stay%20connected%20-%20GRAVE%20RELAY">CONTACT THE NETWORK <span>↗</span></a></section>
+
+    <section id="network">
+      <div class="section-head">
+        <div>
+          <div class="label">03 / NETWORK DIRECTORY</div>
+          <h2>Four channels.<br/>One signal.</h2>
+        </div>
+        <p>Different routes into the story. One independent network committed to looking closer.</p>
+      </div>
+
+      <div class="network">
+        <a class="channel" href="/archive">
+          <span class="num">CHANNEL / 01</span>
+          <h3>THE UNKNOWN</h3>
+          <p>Unexplained events, mysteries and unanswered questions.</p>
+        </a>
+        <a class="channel" href="/archive">
+          <span class="num">CHANNEL / 02</span>
+          <h3>THE FORGOTTEN</h3>
+          <p>Lost histories and stories pushed beyond the margins.</p>
+        </a>
+        <a class="channel" href="/archive">
+          <span class="num">CHANNEL / 03</span>
+          <h3>THE INVESTIGATION</h3>
+          <p>Evidence-led reporting, records and deeper examination.</p>
+        </a>
+        <a class="channel" href="/archive">
+          <span class="num">CHANNEL / 04</span>
+          <h3>THE DISTORTION</h3>
+          <p>Conflicting accounts, misinformation and the search for clarity.</p>
+        </a>
+      </div>
+    </section>
+
+    <div class="archive-band" id="archive">
+      <div class="archive-panel">
+        <div>
+          <div class="label">04 / THE ARCHIVE</div>
+          <h2>Keep digging.</h2>
+          <p>Behind every broadcast is a deeper record. Research notes, timelines, source material and the details that don't fit into a single transmission.</p>
+          <a class="primary" href="/archive">ACCESS THE ARCHIVE <span>↗</span></a>
+        </div>
+      </div>
+    </div>
+
+    <section class="footer-cta" id="connect">
+      <div class="label">05 / MAINTAIN THE CONNECTION</div>
+      <h2>Stay on<br/>the frequency.</h2>
+      <p>New investigations. New transmissions. Stories worth following. GRAVE RELAY is building its independent archive — the next signal is coming.</p>
+      <a class="primary" href="mailto:contact@graverelay.com?subject=Stay%20connected%20-%20GRAVE%20RELAY">CONTACT THE NETWORK <span>↗</span></a>
+    </section>
   </main>
-  <footer><span>© 2026 <b>GRAVE RELAY</b></span><span>INDEPENDENT BROADCAST NETWORK</span><span>END OF TRANSMISSION / GR-001</span></footer>
-  <script>const menu=document.getElementById('menu');const nav=document.getElementById('nav');menu?.addEventListener('click',()=>{nav?.classList.toggle('open');menu.textContent=nav?.classList.contains('open')?'CLOSE −':'MENU +'});nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.textContent='MENU +'}));</script>
+
+  <footer>
+    <span>© 2026 <b>GRAVE RELAY</b></span>
+    <span>INDEPENDENT BROADCAST NETWORK</span>
+    <span>END OF TRANSMISSION / GR-001</span>
+  </footer>
+
+  <script>
+    const menu = document.getElementById('menu');
+    const nav = document.getElementById('nav');
+
+    menu?.addEventListener('click', () => {
+      nav?.classList.toggle('open');
+      menu.textContent = nav?.classList.contains('open') ? 'CLOSE −' : 'MENU +';
+    });
+
+    nav?.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => {
+        nav.classList.remove('open');
+        if (menu) menu.textContent = 'MENU +';
+      });
+    });
+  </script>
 </body>
 </html>
-
