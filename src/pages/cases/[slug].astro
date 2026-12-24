@@ -1,40 +1,39 @@
-
----
-const cases = [
-  {
-    slug: "template-preview",
-    reference: "GR-000",
-    title: "Investigation title goes here",
-    subtitle: "A concise introduction explaining the central question behind the investigation.",
-    category: "TEMPLATE PREVIEW",
-    status: "DEMONSTRATION",
-    published: "NOT YET PUBLISHED",
-    location: "TO BE CONFIRMED",
-    introduction: "This is a demonstration of the GRAVE RELAY investigation format. It is not a real investigation and contains no factual claims about an actual event. This section will introduce the subject, establish the central question and explain why the investigation matters.",
-    briefing: "Every investigation begins with a clear question. Here we will explain the background, identify what is already established and distinguish the known facts from the unanswered questions.",
-    investigation: "This is where the main investigation will appear. We will build the story using carefully researched material, credible sources, original reporting and supporting documentation. Claims will be attributed and uncertainty will be made clear.",
-    timeline: [
-      { date: "DATE TO BE CONFIRMED", event: "The first verified event will appear here." },
-      { date: "DATE TO BE CONFIRMED", event: "A further verified development will appear here." },
-      { date: "DATE TO BE CONFIRMED", event: "The final timeline entry will appear here." }
-    ],
-    evidence: [
-      { number: "E-001", title: "Supporting document", description: "A description of the original document, photograph or record will appear here." },
-      { number: "E-002", title: "Additional material", description: "The relevance and origin of this supporting material will be explained here." }
-    ],
-    sources: [
-      { name: "Source title to be added", detail: "Publisher, author, date and original URL will be recorded here." },
-      { name: "Additional source to be added", detail: "Independent supporting references will be recorded here." }
-    ]
-  }
-];
-
 export function getStaticPaths() {
-  return cases.map((item) => ({
+  const records = [
+    {
+      slug: "template-preview",
+      reference: "GR-000",
+      title: "Investigation title goes here",
+      subtitle: "A concise introduction explaining the central question behind the investigation.",
+      category: "TEMPLATE PREVIEW",
+      status: "DEMONSTRATION",
+      published: "NOT YET PUBLISHED",
+      location: "TO BE CONFIRMED",
+      introduction: "This is a demonstration of the GRAVE RELAY investigation format. It is not a real investigation and contains no factual claims about an actual event.",
+      briefing: "Every investigation begins with a clear question. Here we will explain the background, identify what is already established and distinguish the known facts from unanswered questions.",
+      investigation: "This is where the main investigation will appear. We will build the story using carefully researched material, credible sources, original reporting and supporting documentation.",
+      timeline: [
+        { date: "DATE TO BE CONFIRMED", event: "The first verified event will appear here." },
+        { date: "DATE TO BE CONFIRMED", event: "A further verified development will appear here." },
+        { date: "DATE TO BE CONFIRMED", event: "The final timeline entry will appear here." }
+      ],
+      evidence: [
+        { number: "E-001", title: "Supporting document", description: "A description of the original document, photograph or record will appear here." },
+        { number: "E-002", title: "Additional material", description: "The relevance and origin of this supporting material will be explained here." }
+      ],
+      sources: [
+        { name: "Source title to be added", detail: "Publisher, author, date and original URL will be recorded here." },
+        { name: "Additional source to be added", detail: "Independent supporting references will be recorded here." }
+      ]
+    }
+  ];
+
+  return records.map((item) => ({
     params: { slug: item.slug },
     props: { item }
   }));
 }
+
 const { item } = Astro.props;
 ---
 
