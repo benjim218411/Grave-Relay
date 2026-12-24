@@ -1,0 +1,465 @@
+
+---
+const principles = [
+  {
+    number: "01",
+    title: "FOLLOW THE EVIDENCE",
+    text: "Every investigation begins with a question. We follow the available records, examine the evidence and remain open to where it leads."
+  },
+  {
+    number: "02",
+    title: "QUESTION THE RECORD",
+    text: "Official accounts, historical records and accepted narratives deserve examination. Nothing should be beyond reasonable scrutiny."
+  },
+  {
+    number: "03",
+    title: "SEPARATE FACT FROM THEORY",
+    text: "We distinguish documented information from interpretation, uncertainty and speculation. The difference matters."
+  },
+  {
+    number: "04",
+    title: "PRESERVE THE STORY",
+    text: "Stories, records and events can disappear from public memory. We believe they deserve to be documented and examined."
+  }
+];
+
+const subjects = [
+  "UNEXPLAINED EVENTS",
+  "HIDDEN HISTORIES",
+  "FORGOTTEN CASES",
+  "STRANGE TRANSMISSIONS",
+  "UNANSWERED QUESTIONS",
+  "DOCUMENTED MYSTERIES"
+];
+---
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Discover GRAVE RELAY: an independent investigative media project exploring unexplained events, hidden histories and stories that refuse to disappear." />
+  <title>About the Relay | GRAVE RELAY</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --black: #101113;
+      --panel: #17191b;
+      --panel-light: #202326;
+      --red: #852d32;
+      --white: #d2cec3;
+      --grey: #85827a;
+      --line: rgba(210,206,195,.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Manrope', sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .mono {
+      font-family: 'DM Mono', monospace;
+      letter-spacing: .12em;
+    }
+
+    .topline {
+      height: 4px;
+      background: var(--red);
+    }
+
+    header {
+      min-height: 82px;
+      padding: 20px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      gap: 30px;
+    }
+
+    .brand {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 29px;
+      font-weight: 900;
+      letter-spacing: .08em;
+      line-height: 1;
+    }
+
+    .brand span { color: var(--red); }
+
+    nav {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    nav a {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: var(--grey);
+      letter-spacing: .08em;
+      transition: color .2s;
+    }
+
+    nav a:hover, nav a.active { color: var(--white); }
+
+    .hero {
+      min-height: 470px;
+      padding: 100px 10% 85px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background:
+        linear-gradient(90deg, rgba(16,17,19,.98) 0%, rgba(16,17,19,.87) 60%, rgba(16,17,19,.65) 100%),
+        linear-gradient(0deg, rgba(16,17,19,.5), transparent),
+        url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1800&q=85') center/cover;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero::after {
+      content: "GR / 001";
+      position: absolute;
+      right: 8%;
+      bottom: 30px;
+      color: rgba(210,206,195,.22);
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      letter-spacing: .2em;
+    }
+
+    .eyebrow {
+      color: #b65b5e;
+      font-size: 10px;
+      margin-bottom: 24px;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(64px, 10vw, 116px);
+      line-height: .82;
+      letter-spacing: -.025em;
+      max-width: 900px;
+      margin-bottom: 30px;
+      font-weight: 900;
+    }
+
+    h1 span { color: var(--red); }
+
+    .hero-intro {
+      max-width: 620px;
+      color: #aaa69d;
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    .section {
+      padding: 95px 10%;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-label {
+      color: #b65b5e;
+      font-size: 10px;
+      margin-bottom: 25px;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(42px, 6vw, 68px);
+      line-height: .95;
+      font-weight: 800;
+      margin-bottom: 28px;
+    }
+
+    .large-copy {
+      font-size: 19px;
+      line-height: 1.8;
+      color: var(--white);
+    }
+
+    .body-copy {
+      color: #9c9991;
+      font-size: 14px;
+      line-height: 2;
+      margin-bottom: 18px;
+    }
+
+    .statement {
+      border-left: 3px solid var(--red);
+      padding: 25px 30px;
+      background: var(--panel);
+      margin-top: 15px;
+    }
+
+    .statement p {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 29px;
+      line-height: 1.15;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .subjects {
+      background: #141618;
+    }
+
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      margin-top: 45px;
+    }
+
+    .subject {
+      background: #141618;
+      padding: 28px 24px;
+      min-height: 100px;
+      display: flex;
+      align-items: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+
+    .subject::before {
+      content: "/";
+      color: var(--red);
+      margin-right: 13px;
+    }
+
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      margin-top: 45px;
+    }
+
+    .principle {
+      background: var(--black);
+      padding: 38px;
+      min-height: 220px;
+    }
+
+    .number {
+      color: var(--red);
+      font-size: 11px;
+      margin-bottom: 28px;
+    }
+
+    .principle h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 27px;
+      margin-bottom: 15px;
+    }
+
+    .principle p {
+      color: #99968e;
+      font-size: 13px;
+      line-height: 1.9;
+      margin: 0;
+    }
+
+    .closing {
+      padding: 100px 10%;
+      text-align: center;
+      background:
+        linear-gradient(rgba(16,17,19,.92), rgba(16,17,19,.96)),
+        url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1600&q=85') center/cover;
+    }
+
+    .closing h2 {
+      font-size: clamp(48px, 7vw, 78px);
+      margin-bottom: 25px;
+    }
+
+    .closing p {
+      color: #aaa69d;
+      font-size: 14px;
+      line-height: 1.9;
+      max-width: 590px;
+      margin: 0 auto 35px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 16px 25px;
+      background: var(--red);
+      color: var(--white);
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: .12em;
+      transition: background .2s;
+    }
+
+    .button:hover { background: #a13b40; }
+
+    footer {
+      padding: 35px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      color: var(--grey);
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: .1em;
+    }
+
+    footer a:hover { color: var(--white); }
+
+    @media (max-width: 760px) {
+      header { align-items: flex-start; flex-direction: column; }
+      nav { justify-content: flex-start; gap: 16px; }
+      .hero { padding: 85px 7%; min-height: 420px; }
+      .section { padding: 70px 7%; }
+      .intro-grid { grid-template-columns: 1fr; gap: 35px; }
+      .subject-grid { grid-template-columns: 1fr 1fr; }
+      .principles { grid-template-columns: 1fr; }
+      .closing { padding: 75px 7%; }
+    }
+
+    @media (max-width: 420px) {
+      .subject-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topline"></div>
+
+  <header>
+    <a class="brand" href="/">GRAVE <span>RELAY</span></a>
+    <nav>
+      <a href="/">HOME</a>
+      <a href="/broadcast">BROADCAST</a>
+      <a href="/archive">CASE FILES</a>
+      <a href="/publications">PUBLICATIONS</a>
+      <a href="/relics">THE RELICS</a>
+      <a class="active" href="/about">ABOUT</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow mono">INDEPENDENT INVESTIGATIVE MEDIA / EST. 2026</div>
+      <h1>WE FOLLOW<br />THE <span>UNKNOWN.</span></h1>
+      <p class="hero-intro">
+        GRAVE RELAY is an independent investigative media project exploring
+        unexplained events, hidden histories and stories that refuse to disappear.
+        We examine the record, follow the evidence and question what remains unanswered.
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="intro-grid">
+        <div>
+          <div class="section-label mono">01 / THE OPERATION</div>
+          <h2>WHAT IS<br />GRAVE RELAY?</h2>
+          <p class="large-copy">
+            Some stories are buried. Some questions are abandoned.
+            And some records leave behind more questions than answers.
+          </p>
+        </div>
+
+        <div>
+          <p class="body-copy">
+            GRAVE RELAY exists to investigate those stories. Through documentary
+            films, written investigations and an expanding archive, we explore
+            events, people, places and accounts that deserve closer examination.
+          </p>
+          <p class="body-copy">
+            Our work moves between investigative journalism and the unexplained.
+            We are interested in the strange, the overlooked and the unresolved —
+            but curiosity is not a substitute for evidence.
+          </p>
+          <p class="body-copy">
+            Every subject is an opportunity to ask better questions, examine
+            available records and understand what can genuinely be established.
+          </p>
+          <div class="statement">
+            <p>SOME STORIES REFUSE TO STAY BURIED.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section subjects">
+      <div class="section-label mono">02 / AREAS OF INTEREST</div>
+      <h2>WHAT WE<br />LOOK INTO.</h2>
+      <p class="body-copy" style="max-width:650px">
+        Our investigations are not confined to one subject. We follow the story
+        wherever the questions and available evidence lead.
+      </p>
+
+      <div class="subject-grid">
+        {subjects.map((subject) => (
+          <div class="subject">{subject}</div>
+        ))}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-label mono">03 / EDITORIAL PRINCIPLES</div>
+      <h2>THE RECORD<br />MATTERS.</h2>
+      <p class="body-copy" style="max-width:680px">
+        Mystery can be compelling. But the way a story is investigated matters
+        just as much as the story itself. These principles guide our work.
+      </p>
+
+      <div class="principles">
+        {principles.map((item) => (
+          <article class="principle">
+            <div class="number mono">{item.number} / PRINCIPLE</div>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="section-label mono">04 / THE TRANSMISSION CONTINUES</div>
+      <h2>THE STORY<br />ISN'T OVER.</h2>
+      <p>
+        Explore the broadcast, examine the archive and follow the investigations.
+        The next transmission may lead somewhere unexpected.
+      </p>
+      <a class="button" href="/broadcast">ENTER THE BROADCAST →</a>
+    </section>
+  </main>
+
+  <footer>
+    <div>GRAVE RELAY © 2026 / INDEPENDENT INVESTIGATIVE MEDIA</div>
+    <div><a href="/">HOME</a> &nbsp; / &nbsp; <a href="/archive">ARCHIVE</a> &nbsp; / &nbsp; <a href="/publications">PUBLICATIONS</a></div>
+  </footer>
+</body>
+</html>
