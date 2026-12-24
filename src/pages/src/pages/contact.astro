@@ -1,0 +1,428 @@
+
+---
+const categories = [
+  "STORY / INVESTIGATION SUGGESTION",
+  "INFORMATION ABOUT AN EXISTING CASE",
+  "GENERAL ENQUIRY",
+  "FEEDBACK",
+  "OTHER"
+];
+---
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Contact GRAVE RELAY. Submit investigation suggestions, information about existing cases or general enquiries." />
+  <title>Contact the Relay | GRAVE RELAY</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --black: #101113;
+      --panel: #17191b;
+      --red: #852d32;
+      --white: #d2cec3;
+      --grey: #85827a;
+      --line: rgba(210,206,195,.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Manrope', sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .mono {
+      font-family: 'DM Mono', monospace;
+      letter-spacing: .12em;
+    }
+
+    .topline { height: 4px; background: var(--red); }
+
+    header {
+      min-height: 82px;
+      padding: 20px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      gap: 25px;
+    }
+
+    .brand {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 29px;
+      font-weight: 900;
+      letter-spacing: .08em;
+    }
+
+    .brand span { color: var(--red); }
+
+    nav {
+      display: flex;
+      gap: 23px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    nav a {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: var(--grey);
+      letter-spacing: .08em;
+    }
+
+    nav a:hover, nav a.active { color: var(--white); }
+
+    .hero {
+      padding: 100px 10% 80px;
+      min-height: 390px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background:
+        linear-gradient(90deg, rgba(16,17,19,.98), rgba(16,17,19,.76)),
+        url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1800&q=85') center/cover;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow, .section-label {
+      color: #b65b5e;
+      font-size: 10px;
+      margin-bottom: 22px;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(65px, 10vw, 110px);
+      line-height: .85;
+      font-weight: 900;
+      margin-bottom: 28px;
+    }
+
+    h1 span { color: var(--red); }
+
+    .hero p {
+      max-width: 600px;
+      color: #aaa69d;
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    .content {
+      padding: 85px 10%;
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 75px;
+      align-items: start;
+    }
+
+    h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(38px, 5vw, 58px);
+      line-height: .95;
+      margin-bottom: 25px;
+    }
+
+    .copy {
+      color: #99968e;
+      font-size: 13px;
+      line-height: 2;
+      margin-bottom: 20px;
+    }
+
+    .channels {
+      margin-top: 38px;
+      border-top: 1px solid var(--line);
+    }
+
+    .channel {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .channel strong {
+      display: block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 21px;
+      margin-bottom: 7px;
+    }
+
+    .channel span {
+      display: block;
+      color: var(--grey);
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .form-panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 38px;
+    }
+
+    .form-heading {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .form-subtitle {
+      color: var(--grey);
+      font-size: 12px;
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+
+    label {
+      display: block;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: .1em;
+      color: #b8b4aa;
+      margin-bottom: 10px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: #101113;
+      border: 1px solid rgba(210,206,195,.2);
+      color: var(--white);
+      padding: 15px;
+      margin-bottom: 23px;
+      border-radius: 0;
+      font-family: 'Manrope', sans-serif;
+      font-size: 13px;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--red);
+    }
+
+    select { cursor: pointer; }
+
+    select option { background: #17191b; }
+
+    textarea {
+      min-height: 160px;
+      resize: vertical;
+      line-height: 1.7;
+    }
+
+    .consent {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin: 5px 0 25px;
+      color: #99968e;
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    .consent input {
+      width: 16px;
+      height: 16px;
+      margin: 2px 0 0;
+      flex-shrink: 0;
+      accent-color: var(--red);
+    }
+
+    .submit {
+      width: 100%;
+      border: 0;
+      padding: 17px;
+      background: var(--red);
+      color: var(--white);
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: .13em;
+      cursor: pointer;
+      transition: background .2s;
+    }
+
+    .submit:hover { background: #a13b40; }
+
+    .warning {
+      padding: 22px;
+      margin-top: 28px;
+      border-left: 3px solid var(--red);
+      background: #121416;
+    }
+
+    .warning strong {
+      display: block;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: #b65b5e;
+      margin-bottom: 10px;
+      letter-spacing: .1em;
+    }
+
+    .warning p {
+      color: #99968e;
+      font-size: 11px;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    footer {
+      padding: 35px 7%;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      color: var(--grey);
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: .1em;
+    }
+
+    footer a:hover { color: var(--white); }
+
+    @media(max-width: 800px) {
+      header { align-items: flex-start; flex-direction: column; }
+      nav { justify-content: flex-start; gap: 15px; }
+      .hero { padding: 75px 7%; }
+      .content { padding: 65px 7%; grid-template-columns: 1fr; gap: 40px; }
+      .form-panel { padding: 25px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topline"></div>
+
+  <header>
+    <a class="brand" href="/">GRAVE <span>RELAY</span></a>
+    <nav>
+      <a href="/">HOME</a>
+      <a href="/broadcast">BROADCAST</a>
+      <a href="/archive">CASE FILES</a>
+      <a href="/publications">PUBLICATIONS</a>
+      <a href="/relics">THE RELICS</a>
+      <a href="/about">ABOUT</a>
+      <a class="active" href="/contact">CONTACT</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow mono">COMMUNICATION CHANNEL / GR-001</div>
+      <h1>CONTACT<br /><span>THE RELAY.</span></h1>
+      <p>
+        Every investigation begins somewhere. A question, a discovery,
+        an overlooked detail or a story that deserves another look.
+        If you have something worth bringing to our attention, this is where it begins.
+      </p>
+    </section>
+
+    <section class="content">
+      <div>
+        <div class="section-label mono">01 / OPEN CHANNEL</div>
+        <h2>WE'RE<br />LISTENING.</h2>
+
+        <p class="copy">
+          GRAVE RELAY welcomes story suggestions, relevant information,
+          corrections and general correspondence.
+        </p>
+
+        <p class="copy">
+          You don't need to have all the answers. If something raises a
+          legitimate question or may be relevant to an investigation,
+          tell us what you've found and why you think it matters.
+        </p>
+
+        <div class="channels">
+          <div class="channel">
+            <strong>STORY SUGGESTIONS</strong>
+            <span>Have a subject you believe deserves investigation?</span>
+          </div>
+
+          <div class="channel">
+            <strong>CASE INFORMATION</strong>
+            <span>Know something that may relate to an existing investigation?</span>
+          </div>
+
+          <div class="channel">
+            <strong>GENERAL CORRESPONDENCE</strong>
+            <span>Questions, feedback, corrections or other enquiries.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-panel">
+        <div class="section-label mono">02 / TRANSMISSION FORM</div>
+        <div class="form-heading">SEND A TRANSMISSION.</div>
+        <p class="form-subtitle">
+          Complete the details below. Required fields are marked with an asterisk.
+        </p>
+
+        <form action="https://formspree.io/f/xljnoyag" method="POST">
+          <input type="hidden" name="_subject" value="New GRAVE RELAY submission">
+
+          <div style="position:absolute;left:-5000px;" aria-hidden="true">
+            <label for="website">Leave this field empty</label>
+            <input type="text" id="website" name="_gotcha" tabindex="-1" autocomplete="off">
+          </div>
+
+          <label for="category">TRANSMISSION TYPE *</label>
+          <select id="category" name="Submission type" required>
+            <option value="" disabled selected>Select a category</option>
+            {categories.map((category) => (
+              <option value={category}>{category}</option>
+            ))}
+          </select>
+
+          <label for="name">YOUR NAME *</label>
+          <input id="name" name="Name" type="text" placeholder="Name or preferred identifier" required maxlength="100">
+
+          <label for="email">EMAIL ADDRESS *</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required maxlength="254">
+
+          <label for="subject">SUBJECT *</label>
+          <input id="subject" name="Subject" type="text" placeholder="What is this about?" required maxlength="150">
+
+          <label for="message">YOUR MESSAGE *</label>
+          <textarea id="message" name="Message" placeholder="Tell us what you've discovered..." required maxlength="10000"></textarea>
+
+          <label class="consent">
+            <input type="checkbox" name="Privacy acknowledgement" value="Agreed" required>
+            <span>I understand that the information I submit will be sent to GRAVE RELAY for the purpose of responding to my enquiry or assessing my submission. *</span>
+          </label>
+
+          <button class="submit" type="submit">TRANSMIT MESSAGE →</button>
+        </form>
+
+        <div class="warning">
+          <strong>IMPORTANT / BEFORE YOU TRANSMIT</strong>
+          <p>
+            This is a standard contact form, not a secure or anonymous
+            whistleblower channel. Do not submit confidential material,
+            sensitive personal information, passwords or documents you
+            are not authorised to share. Your email address will be visible
+            to the recipient of the submission.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>GRAVE RELAY © 2026 / INDEPENDENT INVESTIGATIVE MEDIA</div>
+    <div><a href="/">HOME</a> &nbsp; / &nbsp; <a href="/about">ABOUT</a> &nbsp; / &nbsp; <a href="/archive">ARCHIVE</a></div>
+  </footer>
+</body>
+</html>
