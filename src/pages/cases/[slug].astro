@@ -1,1 +1,478 @@
 
+---
+const cases = [
+  {
+    slug: "template-preview",
+    reference: "GR-000",
+    title: "Investigation title goes here",
+    subtitle: "A concise introduction explaining the central question behind the investigation.",
+    category: "TEMPLATE PREVIEW",
+    status: "DEMONSTRATION",
+    published: "NOT YET PUBLISHED",
+    location: "TO BE CONFIRMED",
+    introduction: "This is a demonstration of the GRAVE RELAY investigation format. It is not a real investigation and contains no factual claims about an actual event. This section will introduce the subject, establish the central question and explain why the investigation matters.",
+    briefing: "Every investigation begins with a clear question. Here we will explain the background, identify what is already established and distinguish the known facts from the unanswered questions.",
+    investigation: "This is where the main investigation will appear. We will build the story using carefully researched material, credible sources, original reporting and supporting documentation. Claims will be attributed and uncertainty will be made clear.",
+    timeline: [
+      { date: "DATE TO BE CONFIRMED", event: "The first verified event will appear here." },
+      { date: "DATE TO BE CONFIRMED", event: "A further verified development will appear here." },
+      { date: "DATE TO BE CONFIRMED", event: "The final timeline entry will appear here." }
+    ],
+    evidence: [
+      { number: "E-001", title: "Supporting document", description: "A description of the original document, photograph or record will appear here." },
+      { number: "E-002", title: "Additional material", description: "The relevance and origin of this supporting material will be explained here." }
+    ],
+    sources: [
+      { name: "Source title to be added", detail: "Publisher, author, date and original URL will be recorded here." },
+      { name: "Additional source to be added", detail: "Independent supporting references will be recorded here." }
+    ]
+  }
+];
+
+export function getStaticPaths() {
+  return cases.map((item) => ({
+    params: { slug: item.slug },
+    props: { item }
+  }));
+}
+const { item } = Astro.props;
+---
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={item.subtitle} />
+  <title>{item.reference} | {item.title} — GRAVE RELAY</title>
+  <style>
+    :root {
+      --bg: #0b0c0d;
+      --panel: #141617;
+      --panel2: #191b1c;
+      --line: #303233;
+      --red: #963c40;
+      --white: #e6e1d6;
+      --muted: #96938b;
+      --mono: "Courier New", monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--white);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .topline { height: 4px; background: var(--red); }
+
+    header {
+      min-height: 76px;
+      padding: 0 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-bottom: 1px solid var(--line);
+      background: #0d0e0f;
+    }
+    .brand {
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: 4px;
+    }
+    .brand span { color: var(--red); }
+    nav { display: flex; gap: 25px; flex-wrap: wrap; }
+    nav a {
+      color: #aaa79f;
+      font: 10px var(--mono);
+      letter-spacing: 1.4px;
+    }
+    nav a:hover { color: white; }
+
+    .hero {
+      padding: 90px 7% 75px;
+      border-bottom: 1px solid var(--line);
+      background:
+        linear-gradient(90deg, #0b0c0d 0%, rgba(11,12,13,.94) 65%, rgba(11,12,13,.8)),
+        repeating-linear-gradient(0deg, transparent 0px, transparent 3px, rgba(255,255,255,.018) 4px);
+    }
+    .eyebrow {
+      color: #b36a6d;
+      font: 10px var(--mono);
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+    }
+    .case-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 45px;
+    }
+    .status {
+      border: 1px solid #714044;
+      padding: 9px 13px;
+      color: #c17a7d;
+      font: 10px var(--mono);
+      letter-spacing: 1px;
+    }
+    h1 {
+      max-width: 1000px;
+      margin: 25px 0 18px;
+      font-size: clamp(43px, 8vw, 92px);
+      line-height: .98;
+      letter-spacing: -4px;
+      text-transform: uppercase;
+    }
+    .subtitle {
+      max-width: 720px;
+      color: #aaa79f;
+      font-size: 17px;
+      line-height: 1.7;
+    }
+    .metadata {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 55px;
+      padding-top: 25px;
+      border-top: 1px solid var(--line);
+    }
+    .metadata small {
+      display: block;
+      color: var(--muted);
+      font: 9px var(--mono);
+      letter-spacing: 1.5px;
+      margin-bottom: 10px;
+    }
+    .metadata strong {
+      font: 11px var(--mono);
+      letter-spacing: .7px;
+    }
+
+    .preview {
+      margin: 0;
+      padding: 14px 7%;
+      background: #321a1c;
+      color: #e3b8b9;
+      font: 10px var(--mono);
+      letter-spacing: 1px;
+      text-align: center;
+    }
+
+    .layout {
+      max-width: 1450px;
+      margin: auto;
+      padding: 65px 7% 100px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 245px;
+      gap: 65px;
+    }
+    article { min-width: 0; }
+    .section { margin-bottom: 65px; }
+    .section-label {
+      color: #b36a6d;
+      font: 10px var(--mono);
+      letter-spacing: 2px;
+      margin-bottom: 18px;
+    }
+    h2 {
+      font-size: 28px;
+      letter-spacing: -.7px;
+      text-transform: uppercase;
+      margin: 0 0 22px;
+    }
+    .section p {
+      color: #b0ada5;
+      font-size: 14px;
+      line-height: 1.95;
+      margin: 0 0 18px;
+    }
+    .pullquote {
+      padding: 25px 28px;
+      border-left: 3px solid var(--red);
+      background: var(--panel);
+      color: var(--white);
+      font-size: 18px;
+      line-height: 1.6;
+      margin: 30px 0;
+    }
+
+    .timeline {
+      border-left: 1px solid #624044;
+      margin: 30px 0 0 8px;
+    }
+    .event {
+      position: relative;
+      padding: 0 0 30px 25px;
+    }
+    .event:before {
+      content: "";
+      position: absolute;
+      left: -5px;
+      top: 3px;
+      height: 9px;
+      width: 9px;
+      border-radius: 50%;
+      background: var(--red);
+    }
+    .event time {
+      color: #c17a7d;
+      font: 10px var(--mono);
+      letter-spacing: 1px;
+    }
+    .event p { margin-top: 9px; }
+
+    .evidence {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 13px;
+      margin-top: 25px;
+    }
+    .evidence-card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+    }
+    .evidence-card small {
+      color: #bd777a;
+      font: 10px var(--mono);
+    }
+    .evidence-card h3 {
+      font-size: 16px;
+      margin: 18px 0 9px;
+    }
+    .evidence-card p {
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .source {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .source strong { font-size: 14px; }
+    .source p { font-size: 12px; margin: 7px 0 0; }
+
+    aside {
+      border-left: 1px solid var(--line);
+      padding-left: 25px;
+    }
+    .side-box {
+      margin-bottom: 35px;
+      padding-bottom: 25px;
+      border-bottom: 1px solid var(--line);
+    }
+    .side-box h3 {
+      color: var(--muted);
+      font: 10px var(--mono);
+      letter-spacing: 1.5px;
+      margin: 0 0 18px;
+    }
+    .side-box a {
+      display: block;
+      font-size: 13px;
+      color: #c3beb4;
+      margin-bottom: 13px;
+    }
+    .side-box a:hover { color: #c17a7d; }
+    .side-box p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+    .back {
+      display: inline-block;
+      margin-top: 15px;
+      color: #c17a7d;
+      font: 10px var(--mono);
+      letter-spacing: 1px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 30px 7%;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      color: var(--muted);
+      font: 10px var(--mono);
+      letter-spacing: 1px;
+    }
+
+    @media(max-width: 850px) {
+      header {
+        padding: 20px 6%;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 50px 6% 75px;
+      }
+      aside {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+        padding: 30px 0 0;
+      }
+      .metadata { grid-template-columns: repeat(2, 1fr); }
+      .hero { padding: 65px 6%; }
+      h1 { letter-spacing: -2px; }
+      .evidence { grid-template-columns: 1fr; }
+      nav { gap: 16px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topline"></div>
+
+  <header>
+    <a class="brand" href="/">GRAVE <span>RELAY</span></a>
+    <nav>
+      <a href="/">HOME</a>
+      <a href="/#broadcast">BROADCAST</a>
+      <a href="/archive">THE ARCHIVE</a>
+      <a href="/#publications">PUBLICATIONS</a>
+    </nav>
+  </header>
+
+  <div class="preview">
+    DEMONSTRATION RECORD / NOT A PUBLISHED INVESTIGATION / TEMPLATE PREVIEW
+  </div>
+
+  <section class="hero">
+    <div class="case-top">
+      <div class="eyebrow">GRAVE RELAY / INVESTIGATION REGISTER</div>
+      <div class="status">{item.status}</div>
+    </div>
+
+    <div class="eyebrow">{item.reference} / {item.category}</div>
+    <h1>{item.title}</h1>
+    <p class="subtitle">{item.subtitle}</p>
+
+    <div class="metadata">
+      <div>
+        <small>CASE REFERENCE</small>
+        <strong>{item.reference}</strong>
+      </div>
+      <div>
+        <small>PUBLICATION DATE</small>
+        <strong>{item.published}</strong>
+      </div>
+      <div>
+        <small>LOCATION</small>
+        <strong>{item.location}</strong>
+      </div>
+      <div>
+        <small>RECORD STATUS</small>
+        <strong>{item.status}</strong>
+      </div>
+    </div>
+  </section>
+
+  <div class="layout">
+    <article>
+      <section class="section">
+        <div class="section-label">01 / THE BRIEFING</div>
+        <h2>Overview</h2>
+        <p>{item.introduction}</p>
+        <div class="pullquote">
+          Every investigation begins with a question. Every conclusion must be supported by evidence.
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-label">02 / THE INVESTIGATION</div>
+        <h2>Inside the case</h2>
+        <p>{item.briefing}</p>
+        <p>{item.investigation}</p>
+      </section>
+
+      <section class="section">
+        <div class="section-label">03 / CHRONOLOGY</div>
+        <h2>Timeline of events</h2>
+        <div class="timeline">
+          {item.timeline.map((event) => (
+            <div class="event">
+              <time>{event.date}</time>
+              <p>{event.event}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-label">04 / MATERIAL REGISTER</div>
+        <h2>Evidence room</h2>
+        <p>
+          Supporting material will be catalogued and described here.
+          Original sources and context will be provided wherever possible.
+        </p>
+        <div class="evidence">
+          {item.evidence.map((entry) => (
+            <div class="evidence-card">
+              <small>{entry.number}</small>
+              <h3>{entry.title}</h3>
+              <p>{entry.description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-label">05 / REFERENCE REGISTER</div>
+        <h2>Sources & references</h2>
+        <p>Sources used to establish the facts and context of this investigation.</p>
+        {item.sources.map((source, index) => (
+          <div class="source">
+            <strong>{String(index + 1).padStart(2, "0")} / {source.name}</strong>
+            <p>{source.detail}</p>
+          </div>
+        ))}
+      </section>
+    </article>
+
+    <aside>
+      <div class="side-box">
+        <h3>RECORD NAVIGATION</h3>
+        <a href="#top">Case overview</a>
+        <a href="#top">Investigation</a>
+        <a href="#top">Timeline</a>
+        <a href="#top">Evidence room</a>
+        <a href="#top">Sources</a>
+      </div>
+
+      <div class="side-box">
+        <h3>RECORD DETAILS</h3>
+        <p>Reference: {item.reference}</p>
+        <p>Classification: {item.category}</p>
+        <p>Status: {item.status}</p>
+      </div>
+
+      <div class="side-box">
+        <h3>EDITORIAL STANDARD</h3>
+        <p>
+          Facts, allegations, interpretations and unanswered questions
+          must be clearly distinguished.
+        </p>
+      </div>
+
+      <a class="back" href="/archive">← RETURN TO THE ARCHIVE</a>
+    </aside>
+  </div>
+
+  <footer>
+    <span>GRAVE RELAY © 2026</span>
+    <span>INDEPENDENT INVESTIGATIVE BROADCAST NETWORK</span>
+    <a href="/archive">THE ARCHIVE</a>
+  </footer>
+</body>
+</html>
+
