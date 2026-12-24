@@ -2,6 +2,15 @@
 ---
 const records = [
   {
+    ref: "GR-000",
+    slug: "template-preview",
+    title: "Case File Template",
+    category: "Demonstration",
+    status: "DEMONSTRATION",
+    description: "A preview of the GRAVE RELAY investigation format, including case briefings, timelines, evidence records and source documentation.",
+    type: "upcoming"
+  },
+  {
     ref: "GR-001",
     title: "The First Investigation",
     category: "Coming soon",
@@ -34,6 +43,7 @@ const records = [
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="The GRAVE RELAY Archive. Investigations, case files, historical records and documented evidence." />
   <title>The Archive | GRAVE RELAY</title>
+
   <style>
     :root {
       --black: #0b0c0d;
@@ -293,7 +303,18 @@ const records = [
       letter-spacing: 1px;
     }
 
-    .record-bottom span:last-child { color: var(--red); }
+    .record-bottom span:last-child,
+    .record-bottom a {
+      color: var(--red);
+    }
+
+    .record-bottom a {
+      transition: color .2s;
+    }
+
+    .record-bottom a:hover {
+      color: var(--white);
+    }
 
     .empty {
       display: none;
@@ -338,16 +359,37 @@ const records = [
     }
 
     @media(max-width: 750px) {
-      header { padding: 20px 6%; align-items: flex-start; gap: 20px; flex-direction: column; }
-      nav { gap: 15px; flex-wrap: wrap; }
+      header {
+        padding: 20px 6%;
+        align-items: flex-start;
+        gap: 20px;
+        flex-direction: column;
+      }
+
+      nav {
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+
       nav a { font-size: 9px; }
+
       .status { display: none; }
+
       .hero { padding: 75px 6% 60px; }
+
       h1 { letter-spacing: -3px; }
+
       main { padding: 55px 6% 75px; }
+
       .records { grid-template-columns: 1fr; }
-      .section-heading { align-items: flex-start; flex-direction: column; }
+
+      .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
       .archive-note { grid-template-columns: 1fr; }
+
       footer { padding: 30px 6%; }
     }
   </style>
@@ -358,32 +400,39 @@ const records = [
 
   <header>
     <a class="brand" href="/">GRAVE <span>RELAY</span></a>
+
     <nav>
       <a href="/">HOME</a>
       <a href="/#broadcast">BROADCAST</a>
       <a class="active" href="/archive">THE ARCHIVE</a>
       <a href="/#publications">PUBLICATIONS</a>
     </nav>
+
     <div class="status">NETWORK ACTIVE</div>
   </header>
 
   <section class="hero">
     <div class="eyebrow">GRAVE RELAY / RECORDS DIVISION / 001</div>
+
     <h1>THE<br /><span>ARCHIVE</span></h1>
+
     <p class="intro">
       Records of the unexplained, the overlooked and the unresolved.
       A growing collection of investigations, historical records and
       documented evidence. Every story begins with a question.
     </p>
+
     <div class="hero-meta">
       <div class="meta-item">
         <small>DEPARTMENT</small>
         <strong>INVESTIGATIONS</strong>
       </div>
+
       <div class="meta-item">
         <small>RECORD SYSTEM</small>
         <strong>CASE INDEX</strong>
       </div>
+
       <div class="meta-item">
         <small>ACCESS</small>
         <strong>PUBLIC RECORD</strong>
@@ -397,6 +446,7 @@ const records = [
         <div class="eyebrow">01 / INDEX</div>
         <h2>Case files</h2>
       </div>
+
       <p>THE INVESTIGATION REGISTER</p>
     </div>
 
@@ -412,11 +462,19 @@ const records = [
             <span>{record.ref}</span>
             <span class="record-status">{record.status}</span>
           </div>
+
           <h3>{record.title}</h3>
+
           <p>{record.description}</p>
+
           <div class="record-bottom">
             <span>{record.category}</span>
-            <span>RECORD OPENING SOON</span>
+
+            {record.slug ? (
+              <a href={`/cases/${record.slug}`}>VIEW CASE FILE →</a>
+            ) : (
+              <span>RECORD OPENING SOON</span>
+            )}
           </div>
         </article>
       ))}
@@ -426,6 +484,7 @@ const records = [
 
     <section class="archive-note">
       <h3>Our record standard</h3>
+
       <p>
         GRAVE RELAY is committed to distinguishing verified facts from
         allegations, interpretation and unanswered questions. Sources,
@@ -456,8 +515,12 @@ const records = [
         let visible = 0;
 
         records.forEach((record) => {
-          const show = filter === "all" || record.dataset.category === filter;
+          const show =
+            filter === "all" ||
+            record.dataset.category === filter;
+
           record.style.display = show ? "block" : "none";
+
           if (show) visible++;
         });
 
@@ -467,3 +530,4 @@ const records = [
   </script>
 </body>
 </html>
+
