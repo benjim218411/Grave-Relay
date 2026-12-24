@@ -1,0 +1,624 @@
+
+---
+const transmissions = [
+  {
+    ref: "TR-001",
+    title: "The First Transmission",
+    category: "FEATURE INVESTIGATION",
+    status: "IN DEVELOPMENT",
+    description: "The first major GRAVE RELAY documentary. Research and production are currently underway.",
+    slug: null
+  },
+  {
+    ref: "TR-002",
+    title: "Unexplained & Unresolved",
+    category: "UNRESOLVED",
+    status: "RESEARCH PENDING",
+    description: "An investigation into unanswered questions, conflicting accounts and the records left behind.",
+    slug: null
+  },
+  {
+    ref: "TR-003",
+    title: "Hidden Histories",
+    category: "HISTORICAL INVESTIGATION",
+    status: "RESEARCH PENDING",
+    description: "Stories buried in forgotten records, overlooked events and fragments of the historical record.",
+    slug: null
+  }
+];
+---
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="The GRAVE RELAY Broadcast. Investigative documentaries, transmissions and recorded investigations." />
+  <title>The Broadcast | GRAVE RELAY</title>
+
+  <style>
+    :root {
+      --black: #0b0c0d;
+      --panel: #131516;
+      --panel2: #191b1c;
+      --line: #303233;
+      --red: #963c40;
+      --white: #e6e1d6;
+      --muted: #89877f;
+      --mono: "Courier New", monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--black);
+      color: var(--white);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .topline {
+      height: 4px;
+      background: var(--red);
+    }
+
+    header {
+      min-height: 76px;
+      padding: 0 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      background: #0d0e0f;
+    }
+
+    .brand {
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: 4px;
+    }
+
+    .brand span { color: var(--red); }
+
+    nav {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    nav a {
+      color: #aaa79f;
+      font: 11px var(--mono);
+      letter-spacing: 1.5px;
+      transition: color .2s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--white);
+    }
+
+    .network-status {
+      color: #b66a6d;
+      font: 10px var(--mono);
+      letter-spacing: 1.5px;
+    }
+
+    .network-status:before {
+      content: "";
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #a14b4e;
+      margin-right: 9px;
+      box-shadow: 0 0 9px #a14b4e;
+    }
+
+    .hero {
+      min-height: 520px;
+      padding: 105px 7% 85px;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(ellipse at 80% 45%, rgba(150,60,64,.12), transparent 45%),
+        linear-gradient(90deg, rgba(11,12,13,.98), rgba(11,12,13,.85)),
+        repeating-linear-gradient(
+          0deg,
+          transparent 0px,
+          transparent 3px,
+          rgba(255,255,255,.018) 4px
+        );
+    }
+
+    .hero:after {
+      content: "TRANSMISSION";
+      position: absolute;
+      right: -20px;
+      bottom: -35px;
+      color: rgba(255,255,255,.025);
+      font-size: clamp(75px, 15vw, 205px);
+      font-weight: 900;
+      letter-spacing: -10px;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .eyebrow {
+      color: #b36a6d;
+      font: 11px var(--mono);
+      letter-spacing: 3px;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      font-size: clamp(58px, 10vw, 120px);
+      line-height: .88;
+      letter-spacing: -6px;
+      margin: 0;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    h1 span { color: var(--red); }
+
+    .hero-intro {
+      max-width: 600px;
+      margin-top: 30px;
+      color: #aaa79f;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .hero-bottom {
+      display: flex;
+      align-items: center;
+      gap: 35px;
+      flex-wrap: wrap;
+      margin-top: 45px;
+    }
+
+    .signal {
+      font: 10px var(--mono);
+      letter-spacing: 1.5px;
+      color: var(--muted);
+    }
+
+    .signal strong {
+      color: var(--white);
+      font-weight: normal;
+      margin-left: 8px;
+    }
+
+    .section {
+      max-width: 1500px;
+      margin: auto;
+      padding: 75px 7%;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .section-heading h2 {
+      font-size: 30px;
+      letter-spacing: -1px;
+      margin: 0;
+      text-transform: uppercase;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font: 10px var(--mono);
+      letter-spacing: 1px;
+      margin: 0;
+    }
+
+    .featured {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      min-height: 390px;
+      border: 1px solid var(--line);
+      background: linear-gradient(135deg, #17191a, #101112);
+    }
+
+    .featured-visual {
+      min-height: 390px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(ellipse at center, rgba(150,60,64,.18), transparent 58%),
+        repeating-linear-gradient(
+          0deg,
+          #17191a 0px,
+          #17191a 3px,
+          #191b1c 4px
+        );
+      border-right: 1px solid var(--line);
+    }
+
+    .visual-code {
+      position: absolute;
+      top: 25px;
+      left: 25px;
+      color: #77746d;
+      font: 10px var(--mono);
+      letter-spacing: 2px;
+    }
+
+    .visual-mark {
+      text-align: center;
+      color: rgba(230,225,214,.12);
+      font-size: clamp(55px, 9vw, 105px);
+      font-weight: 900;
+      letter-spacing: -7px;
+      line-height: .9;
+    }
+
+    .visual-mark span {
+      display: block;
+      color: rgba(150,60,64,.55);
+    }
+
+    .visual-caption {
+      position: absolute;
+      bottom: 25px;
+      left: 25px;
+      color: #77746d;
+      font: 10px var(--mono);
+      letter-spacing: 1.5px;
+    }
+
+    .featured-content {
+      padding: 45px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .featured-label {
+      color: #b36a6d;
+      font: 10px var(--mono);
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    .featured-content h3 {
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1;
+      letter-spacing: -2px;
+      margin: 0 0 20px;
+      text-transform: uppercase;
+    }
+
+    .featured-content p {
+      color: #99978f;
+      font-size: 14px;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    .featured-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding-top: 22px;
+      margin-top: 30px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font: 10px var(--mono);
+      letter-spacing: 1px;
+    }
+
+    .development {
+      color: #b66a6d;
+    }
+
+    .index-section {
+      border-top: 1px solid var(--line);
+      background: #0e1011;
+    }
+
+    .transmissions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .transmission {
+      min-height: 245px;
+      padding: 28px;
+      border: 1px solid var(--line);
+      background: linear-gradient(135deg, #17191a, #101112);
+      transition: border-color .2s, transform .2s;
+    }
+
+    .transmission:hover {
+      border-color: #774044;
+      transform: translateY(-3px);
+    }
+
+    .transmission-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      color: var(--muted);
+      font: 10px var(--mono);
+      letter-spacing: 1px;
+    }
+
+    .transmission-top span:last-child {
+      color: #b66a6d;
+    }
+
+    .transmission h3 {
+      font-size: 25px;
+      margin: 35px 0 12px;
+      letter-spacing: -.5px;
+      text-transform: uppercase;
+    }
+
+    .transmission p {
+      color: #99978f;
+      font-size: 13px;
+      line-height: 1.7;
+      max-width: 500px;
+    }
+
+    .transmission-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      align-items: center;
+      margin-top: 25px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font: 10px var(--mono);
+      letter-spacing: 1px;
+    }
+
+    .transmission-bottom strong {
+      color: var(--red);
+      font-weight: normal;
+    }
+
+    .archive-link {
+      margin-top: 75px;
+      padding: 38px;
+      border-left: 3px solid var(--red);
+      background: #141617;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .archive-link h3 {
+      font-size: 24px;
+      margin: 0 0 10px;
+      text-transform: uppercase;
+    }
+
+    .archive-link p {
+      color: #aaa79f;
+      line-height: 1.7;
+      font-size: 13px;
+      margin: 0;
+      max-width: 650px;
+    }
+
+    .archive-link a {
+      color: #c17b7e;
+      font: 10px var(--mono);
+      letter-spacing: 1.5px;
+      white-space: nowrap;
+    }
+
+    .archive-link a:hover { color: white; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 35px 7%;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      color: var(--muted);
+      font: 10px var(--mono);
+      letter-spacing: 1px;
+    }
+
+    @media(max-width: 850px) {
+      header {
+        padding: 20px 6%;
+        align-items: flex-start;
+        gap: 20px;
+        flex-direction: column;
+      }
+
+      nav {
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+
+      nav a { font-size: 9px; }
+
+      .network-status { display: none; }
+
+      .hero { padding: 75px 6% 65px; }
+
+      h1 { letter-spacing: -3px; }
+
+      .section { padding: 55px 6%; }
+
+      .featured { grid-template-columns: 1fr; }
+
+      .featured-visual {
+        min-height: 260px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .featured-content { padding: 30px; }
+
+      .transmissions { grid-template-columns: 1fr; }
+
+      .archive-link {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      footer { padding: 30px 6%; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topline"></div>
+
+  <header>
+    <a class="brand" href="/">GRAVE <span>RELAY</span></a>
+
+    <nav>
+      <a href="/">HOME</a>
+      <a class="active" href="/broadcast">BROADCAST</a>
+      <a href="/archive">THE ARCHIVE</a>
+      <a href="/#publications">PUBLICATIONS</a>
+    </nav>
+
+    <div class="network-status">NETWORK ACTIVE</div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">GRAVE RELAY / TRANSMISSION DIVISION / 001</div>
+
+    <h1>THE<br /><span>BROADCAST</span></h1>
+
+    <p class="hero-intro">
+      Stories recovered. Questions pursued. Records examined.
+      The GRAVE RELAY Broadcast is an independent documentary
+      channel exploring the unexplained, the overlooked and
+      the unresolved.
+    </p>
+
+    <div class="hero-bottom">
+      <div class="signal">NETWORK <strong>GR-01</strong></div>
+      <div class="signal">FREQUENCY <strong>ACTIVE</strong></div>
+      <div class="signal">FORMAT <strong>DOCUMENTARY</strong></div>
+    </div>
+  </section>
+
+  <main>
+    <section class="section">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">01 / PRIORITY TRANSMISSION</div>
+          <h2>Featured investigation</h2>
+        </div>
+        <p>PRIMARY CHANNEL</p>
+      </div>
+
+      <div class="featured">
+        <div class="featured-visual">
+          <div class="visual-code">GR / TR-001 / SIGNAL ACQUIRED</div>
+
+          <div class="visual-mark">
+            GR<span>001</span>
+          </div>
+
+          <div class="visual-caption">
+            TRANSMISSION PREVIEW / NOT YET RELEASED
+          </div>
+        </div>
+
+        <div class="featured-content">
+          <div class="featured-label">
+            FEATURED TRANSMISSION / TR-001
+          </div>
+
+          <h3>The First Transmission</h3>
+
+          <p>
+            Our first major documentary investigation is currently
+            in development. Research, source verification and
+            production will be completed before the transmission
+            is released.
+          </p>
+
+          <div class="featured-meta">
+            <span>STATUS</span>
+            <span class="development">IN DEVELOPMENT</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="index-section">
+      <div class="section">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">02 / TRANSMISSION LOG</div>
+            <h2>Transmission index</h2>
+          </div>
+
+          <p>ALL RECORDED TRANSMISSIONS</p>
+        </div>
+
+        <div class="transmissions">
+          {transmissions.map((item) => (
+            <article class="transmission">
+              <div class="transmission-top">
+                <span>{item.ref}</span>
+                <span>{item.status}</span>
+              </div>
+
+              <h3>{item.title}</h3>
+
+              <p>{item.description}</p>
+
+              <div class="transmission-bottom">
+                <span>{item.category}</span>
+                <strong>AWAITING RELEASE</strong>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div class="archive-link">
+          <div>
+            <h3>Follow the evidence</h3>
+            <p>
+              Every investigation has a record. Visit the GRAVE RELAY
+              Archive for case files, supporting material, timelines
+              and documented sources.
+            </p>
+          </div>
+
+          <a href="/archive">ENTER THE ARCHIVE →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>GRAVE RELAY © 2026</span>
+    <span>INDEPENDENT INVESTIGATIVE BROADCAST NETWORK</span>
+    <a href="/">RETURN TO HOME</a>
+  </footer>
+</body>
+</html>
